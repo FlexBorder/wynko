@@ -189,7 +189,11 @@ if [ -n "$changelog_entry" ]; then
 	' "$README" >"$README.new" && mv "$README.new" "$README"
 fi
 
-git add "$PLUGIN_FILE" "$README"
+# The SBOM records the root version, so it goes stale the moment the bump
+# above lands; bin/gate.sh's freshness check would then fail the next branch.
+bin/sbom-generate.sh || fail "could not regenerate the SBOM for $version."
+
+git add "$PLUGIN_FILE" "$README" sbom/
 if git diff --cached --quiet; then
 	# First release with no version bump and no changelog entry: nothing to
 	# commit, but the tag still marks this HEAD as the release point.

@@ -2,9 +2,9 @@
 Contributors:      roydg, flexbordercoltd
 Tags:              laposta, newsletter, email marketing, signup form, campaigns
 Requires at least: 6.4
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.3.0
+Stable tag:        1.3.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,6 +204,10 @@ The full documentation, covering every screen plus hooks and filters for develop
 6. The same signup form rendered on the Kadence theme.
 
 == Changelog ==
+
+= 1.3.1 =
+* Fixed: Regenerate the SBOM after the version bump
+* Changed: Verified compatibility with WordPress 7.2 ("Tested up to" is now 7.2).
 
 = 1.3.0 =
 * New: [wynko_campaigns] shortcode — drop recent campaigns anywhere shortcodes are supported, not just in the block editor, using the same attributes (count, list, order_by, order, label) as the Campaigns block.

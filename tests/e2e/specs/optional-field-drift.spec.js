@@ -35,7 +35,7 @@ const {
 	listMembers,
 	deleteMember,
 } = require( '../laposta-client' );
-const { countEntries } = require( '../activity-log' );
+const { countEntries, clear: clearLog } = require( '../activity-log' );
 const { forceRefresh } = require( '../field-cache' );
 const { fillAndSubmit } = require( '../form-fill' );
 const { pageCaches, renderCount } = require( '../page-cache' );
@@ -160,6 +160,11 @@ for ( const cache of pageCaches ) {
 			const context = await browser.newContext( {
 				storageState: { cookies: [], origins: [] },
 			} );
+
+			// The log is capped: once a long-lived test site has filled it,
+			// every new entry evicts the oldest, so a relative count of
+			// matching entries stalls or falls. Start from an empty log.
+			await clearLog();
 
 			try {
 				// 1. Prime the page cache with the CURRENT field set (no
